@@ -1,0 +1,1 @@
+Please look to [https://github.com/RSATom/WebChimera/wiki/QML-API WebChimera documentation]
