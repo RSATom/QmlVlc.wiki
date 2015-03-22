@@ -2,4 +2,4 @@
 * <code>VlcMmPlayer</code> could be used only with <code>VideoOutput</code> (and accordingly require Qt Multimedia);
 * <code>VlcPlayer</code> could be used only with <code>VlcVideoSurface</code> and _not_ require Qt Multimedia;
 * <code>VlcPlayer</code> + <code>VlcVideoSurface</code> better use if you don't want add Qt Multimedia dependency by some reason - for example I don't use it in <code>WebChimra plugin</code>, since it increase binary size and have some potentially dangerous (for web plugin of course) items for working with Camera and Microphone. If it doesn't matter for you - you could use any, since they have almost identical interface. But look to <code>VideoSurface</code> docs - it could have some members which could be useful for you;
-* At some rare cases it's better use <code>VlcMmPlayer</code>: [https://github.com/RSATom/QmlVlc/issues/14]
+* At some rare cases it's better use <code>VlcMmPlayer</code>: [https://github.com/RSATom/QmlVlc/issues/14];
