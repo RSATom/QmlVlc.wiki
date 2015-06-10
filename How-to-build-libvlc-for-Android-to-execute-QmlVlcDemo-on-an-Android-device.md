@@ -19,9 +19,13 @@ After that we have a compiled "libvlcjni.so" file in "vlc-sdk/libs/armeabi-v7a".
 In Qt Creator open "QmlVlcDemo.pro" and add or replace
 
 `win32 {`
+
 `LIBS += $$PWD/deps/libvlc-sdk/lib/msvc/libvlc.lib`
+
 `} else {`
+
 `LIBS +=/path/to/your/gitrepo/android/libvlc/libs/armeabi-v7a/libvlcjni.so`
+
 `}`
 
 In the last step copy the content from "vlc-sdk/libs/armeabi-v7a" to "/path/to/QT/Programs/Qt/Qt5.4.1/5.4/android_armv7/lib"
