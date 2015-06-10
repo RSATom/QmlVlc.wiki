@@ -16,7 +16,8 @@ Open the file "vlc/extras/tools/bootstrap" with a editor and remove the line "ch
 
 After that we have a compiled "libvlcjni.so" file in "vlc-sdk/libs/armeabi-v7a". This is our "libvlc" file which we can use to compile "QmlVlcDemo" on an Android Device.
 
-In Qt Creator open "QmlVlcDemo.pro" and add or replace 
+In Qt Creator open "QmlVlcDemo.pro" and add or replace
+
 `win32 {`
 `LIBS += $$PWD/deps/libvlc-sdk/lib/msvc/libvlc.lib`
 `} else {`
