@@ -32,8 +32,6 @@ In the last step copy the content from "vlc-sdk/libs/armeabi-v7a" to "/path/to/Q
 
 After that it shoud be possible to build and run the project "QmlVlcDemo".
 
-Maybe you can add this steps to a Wiki or README Page, RSATom? I have double check the steps which I have descriped here. It should work!
-
 The performance is very good! NO stutter, NO sync problems. I run "Live TV" from an Set Up Box over UPNP.
 
 **NOTE:**
