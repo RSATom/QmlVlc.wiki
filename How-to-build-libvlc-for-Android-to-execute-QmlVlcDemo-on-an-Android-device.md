@@ -37,3 +37,7 @@ The performance is very good! NO stutter, NO sync problems. I run "Live TV" from
 **NOTE:**
 
 Performance is good until you are running SD content. For 1080p content the performance is very bad. Maybe there is a problem with old libvlc.
+
+--
+
+Author: [sk2212](https://github.com/sk2212)
