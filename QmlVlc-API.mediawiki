@@ -1,1 +1,289 @@
-Please look to [http://wiki.webchimera.org/Plugin_QML_API WebChimera documentation]
+== VlcPlayer ==
+
+''enum <code>State</code>:''
+
+* <code>NothingSpecial</code>
+* <code>Opening</code>
+* <code>Buffering</code>
+* <code>Playing</code>
+* <code>Paused</code>
+* <code>Stopped</code>
+* <code>Ended</code>
+* <code>Error</code>
+
+''Read only properties:''
+
+* <code>vlcVersion</code>: returns libvlc version.
+* <code>playing</code> (+<code>playingChanged</code> signal)
+* <code>length</code> (+<code>lengthChanged</code> signal)
+* <code>state</code> (+<code>stateChanged( state )</code> signal.): returns current state.
+
+''Read/write properties:''
+
+* <code>mrl</code>
+* <code>position</code>(+<code>positionChanged</code> signal)
+* <code>time</code> (+<code>timeChanged</code> signal)
+* <code>volume</code> (+<code>volumeChanged</code> signal.)
+
+''Methods:''
+
+* <code>play( mrl )</code>
+* <code>play()</code>
+* <code>pause()</code>
+* <code>togglePause()</code>
+* <code>stop()</code>
+* <code>mute()</code>
+* <code>unMute()</code>
+* <code>toggleMute()</code>
+* <code>swap( VlcPlayer player )</code>
+
+''Signals:''
+
+* <code>mediaPlayerMediaChanged</code>
+* <code>mediaPlayerNothingSpecial</code>: vlc is in idle state doing nothing but waiting for a command to be issued.
+* <code>mediaPlayerOpening</code>: vlc is opening an media resource locator (MRL).
+* <code>mediaPlayerBuffering( percents )</code>: vlc is buffering.
+* <code>mediaPlayerPlaying</code>: vlc is playing a media.
+* <code>mediaPlayerPaused</code>: vlc is in paused state.
+* <code>mediaPlayerForward</code>: vlc is fastforwarding through the media (works only when an input supports forward playback).
+* <code>mediaPlayerBackward</code>: vlc is going backwards through the media (works only when an input supports backwards playback).
+* <code>mediaPlayerEncounteredError</code>: vlc has encountered an error and is unable to continue.
+* <code>mediaPlayerEndReached</code>: vlc has reached the end of current playlist.
+* <code>mediaPlayerStopped</code>:
+* <code>mediaPlayerTitleChanged</code>:
+* <code>mediaPlayerTimeChanged( time )</code>: time has changed. <code>time</code> is in milliseconds.
+* <code>mediaPlayerPositionChanged( position )</code>: media position has changed.
+* <code>mediaPlayerSeekableChanged( seekable )</code>: media seekable flag has changed.
+* <code>mediaPlayerPausableChanged( pausable )</code>: media pausable flag has changed.
+* <code>mediaPlayerLengthChanged( length )</code>
+
+''Subobjects:''
+
+* <code>input</code>: Access input properties.
+* <code>video</code>: Access video properties.
+* <code>audio</code>: Access audio properties.
+* <code>subtitle</code>: Access subtitle properties.
+* <code>playlist</code>: Access playlist properties.
+* <code>mediaDescription</code>: Access current media info properties.
+
+== VlcInput ==
+
+''Read only properties:''
+
+* <code>length</code>: length of the input file in number of milliseconds. 0 is returned for 'live' streams or clips whose length cannot be determined by VLC. It returns -1 if no input is playing.
+* <code>fps</code>: frames per second returned as a float (typically 60.0, 50.0, 23.976, etc...).
+* <code>hasVout</code>: a boolean that returns true when the video is being displayed, it returns false when video is not displayed.
+* <code>state</code>: returns current state.
+
+''Read/write properties:''
+
+* <code>position</code>: normalized position in multimedia stream item given as a float value between [0.0 - 1.0].
+* <code>time</code>: the absolute position in time given in milliseconds, this property can be used to seek through the stream.
+* <code>rate</code>: input speed given as float (1.0 for normal speed, 0.5 for half speed, 2.0 for twice as fast, etc.).
+
+== VlcVideo ==
+
+''Read only properties:''
+
+* <code>width</code>: returns the horizontal size of the video.
+* <code>height</code>: returns the vertical size of the video.
+* <code>count</code>
+
+''Read/write properties:''
+
+* <code>track</code>:
+* <code>aspectRatio</code>: get and set the aspect ratio to use in the video screen. The property takes a string as input value. Typical values are: '1:1', '4:3', '16:9', '16:10', '221:100' and '5:4'.
+* <code>crop</code>:
+* <code>contrast</code>:
+* <code>brightness</code>:
+* <code>hue</code>: [0..360]
+* <code>saturation</code>:
+* <code>gamma</code>:
+* <code>teletext</code>: get and set teletext page to show on the video stream. This will only work if a teletext elementary stream is available in the video stream. The property takes an integer as input value [0..999] for indicating the teletext page to view, setting the value to 0 means hide teletext. On error it will return -1.
+
+''note'': contrast/brightness/hue/saturation/gamma is valid only with adjust-filter=true startup option.
+
+''Methods:''
+
+* <code>toggleTeletext()</code>: toggle the teletext page to overlay transparent or not, based on the previous setting.
+
+''Subobjects:''
+
+* <code>marquee</code>: Access marquee video filter properties.
+* <code>logo</code>: Access logo video filter properties.
+* <code>deinterlace</code>:
+
+== VlcMarquee ==
+
+''Read/write properties:''
+
+* <code>text</code>: display my text on the screen.
+* <code>color</code>: change the text color. val is the new color to use (WHITE=0x000000, BLACK=0xFFFFFF, RED=0xFF0000, GREEN=0x00FF00, BLUE=0x0000FF...).
+* <code>opacity</code>: change the text opacity, val is defined from 0 (completely transparent) to 255 (completely opaque).
+* <code>position</code>: change the text position ('center', 'left', 'right', 'top', 'top-left', 'top-right', 'bottom', 'bottom-left', 'bottom-right').
+* <code>refresh</code>: change the marquee refresh period.
+* <code>size</code>: val define the new size for the text displayed on the screen. If the text is bigger than the screen then the text is not displayed.
+* <code>timeout</code>: change the timeout value. val is defined in ms, but 0 value correspond to unlimited.
+* <code>x</code>: change text abscissa.
+* <code>y</code>: change text ordinate.
+
+''Methods:''
+
+* <code>enable()</code>: enable marquee filter.
+* <code>disable()</code>: disable marquee filter.
+
+== VlcLogo ==
+
+''Read/write properties:''
+
+* <code>position</code>: change the text position ('center', 'left', 'right', 'top', 'top-left', 'top-right', 'bottom', 'bottom-left', 'bottom-right').
+* <code>opacity</code>: change the picture opacity, val is defined from 0 (completely transparent) to 255 (completely opaque).
+* <code>delay</code>: display each picture for a duration of 1000 ms (default) before displaying the next picture.
+* <code>repeat</code>: number of loops for picture animation (-1=continuous, 0=disabled, n=n-times). The default is -1 (continuous).
+* <code>x</code>: change the x-offset for displaying the picture counting from top-left on the screen.
+* <code>y</code>: change the y-offset for displaying the picture counting from top-left on the screen.
+
+''Methods:''
+
+* <code>enable()</code>: enable logo video filter.
+* <code>disable()</code>: disable logo video filter.
+* <code>file('file.png')</code>: display my file.png as logo on the screen.
+
+== VlcDeinterlace ==
+
+''Methods:''
+
+* <code>enable( 'mode' )</code>: enable deinterlacing with 'mode'. You can enable it with 'blend', 'bob', 'discard', 'linear', 'mean', 'x', 'yadif' or 'yadif2x' mode. Enabling too soon deinterlacing may cause some problems. You have to wait that all variable are available before enabling it.
+* <code>disable()</code>: disable deinterlacing.
+
+== VlcAudio ==
+
+''enum <code>Output</code>:''
+
+* <code>Stereo</code>
+* <code>ReverseStereo</code>
+* <code>Left</code>
+* <code>Right</code>
+* <code>Dolby</code>
+
+''Read only properties:''
+
+* <code>count</code>: returns the number of audio track available.
+
+''Read/write properties:''
+
+* <code>track</code>: a value between [1-65535] which indicates the audio track to play or that is playing. a value of 0 means the audio is/will be disabled.
+* <code>mute</code> (+<code>muteChanged</code> signal): boolean value to mute and unmute the audio.
+* <code>volume</code> (+<code>volumeChanged</code> signal): a value between [0-200] which indicates a percentage of the volume.
+* <code>channel</code>: integer value between [1-5] that indicates which audio channel mode is used.
+* <code>delay</code>
+
+''Methods:''
+
+* <code>toggleMute()</code>: boolean toggle that mutes and unmutes the audio based upon the previous state.
+* <code>description(i)</code>: give the i-th audio track name. 0 corresponds to disable and 1 to the first audio track.
+
+== VlcSubtitle ==
+
+''enum <code>Type</code>:''
+
+* <code>Microdvd</code>: subtitles with <code>.sub</code> extension
+* <code>Subrip</code>: subtitles with <code>.srt</code> extension
+
+''Read only properties:''
+
+* <code>count</code>: returns the number of subtitle available.
+
+''Read/write properties:''
+
+* <code>track</code>: get and set the subtitle track to show on the video screen. The property takes an integer as input value [1..65535]. If subtitle track is set to 0, the subtitles will be disabled. If set to a value outside the current subtitle tracks range, then it will return -1.
+* <code>delay</code>
+
+''Methods:''
+
+* <code>description(i)</code>: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
+* <code>load( url )</code>
+* <code>bool loadFromString( Type type )</code>
+
+''Signals:''
+
+* <code>loadFinished</code>: emitted on <code>load( url )</code> success
+* <code>loadError</code>: emitted on <code>load( url )</code> fail
+
+== VlcPlaylist ==
+
+''enum <code>Mode</code>:''
+
+* <code>Normal</code>: play till last item.
+* <code>Loop</code>: infinite repeat all items.
+* <code>Single</code>: play current playlist item and stop.
+
+''Read only properties:''
+
+* <code>itemCount</code>: number that returns the amount of items currently in the playlist.
+* <code>isPlaying</code>: a boolean that returns true if the current playlist item is playing and false when it is not playing.
+
+''Read/write properties:''
+
+* <code>currentItem</code> (+<code>currentItemChanged</code> signal): returns current item index.
+* <code>mode</code>: playlist mode.
+
+''Methods:''
+
+* <code>add(mrl)</code>: add a playlist item.
+* <code>add(VlcMedia)</code>: add a playlist item from another playlist.
+* <code>addWithOptions(mrl, options)</code>: add a playlist item with options.
+* <code>play()</code>: start playing the current playlist item.
+* <code>playItem(i)</code>: start playing the item whose identifier is i.
+* <code>pause()</code>:
+* <code>togglePause()</code>: toggle the pause state for the current playlist item.
+* <code>stop()</code>: stop playing the current playlist item.
+* <code>next()</code>: iterate to the next playlist item.
+* <code>prev()</code>: iterate to the previous playlist item.
+* <code>clear()</code>: empty the current playlist, all items will be deleted from the playlist.
+* <code>removeItem(i)</code>: remove the item from playlist whose identifier is i.
+* <code>advanceItem(i, count)</code>: change item position within playlist.
+
+''Subobjects:''
+
+* <code>items</code>: return the collection of VlcMedia objects for playlist items.
+
+== VlcMedia ==
+
+''Read only properties:''
+
+* <code>artist</code>: returns artist meta information field.
+* <code>genre</code>: returns genre meta information field.
+* <code>copyright</code>: returns copyright meta information field.
+* <code>album</code>: returns album meta information field.
+* <code>trackNumber</code>: returns trackNumber meta information field.
+* <code>description</code>: returns description meta information field.
+* <code>rating</code>: returns rating meta information field.
+* <code>date</code>: returns date meta information field.
+* <code>URL</code>: returns URL meta information field.
+* <code>language</code>: returns language meta information field.
+* <code>nowPlaying</code>: returns nowPlaying meta information field.
+* <code>publisher</code>: returns publisher meta information field.
+* <code>encodedBy</code>: returns encodedBy meta information field.
+* <code>artworkURL</code>: returns artworkURL meta information field.
+* <code>trackID</code>: returns trackID meta information field.
+* <code>mrl</code>:
+
+''Read/write properties:''
+
+* <code>title</code> (+<code>titleChanged</code> signal): returns title meta information field.
+* <code>setting</code>: returns setting meta information field.
+* <code>disabled</code>: allow skip playlist item on <code>next()</code>/<code>prev()</code>.
+
+== VlcVideoSurface ==
+
+''enum <code>FillMode</code>:''
+
+* <code>Stretch</code>
+* <code>PreserveAspectFit</code>
+* <code>PreserveAspectCrop</code>
+
+''Read/write properties:''
+
+* <code>fillMode</code> (+<code>fillModeChanged</code> signal)
+* <code>source</code> (+<code>sourceChanged</code> signal): source VlcPlayer object.
