@@ -81,6 +81,26 @@
 * <code>time</code>: the absolute position in time given in milliseconds, this property can be used to seek through the stream.
 * <code>rate</code>: input speed given as float (1.0 for normal speed, 0.5 for half speed, 2.0 for twice as fast, etc.).
 
+=== Title object ===
+
+''Read only properties:''
+* <code>count</code>: returns the number of title available.
+
+''Read/write properties:''
+* <code>track</code>: get and set the title track. The property takes an integer as input value [0..65535]. It returns -1 if no titles are available.
+
+=== Chapter object ===
+
+''Read only properties:''
+* <code>count</code>: returns the number of chapter available in the current title.
+
+''Read/write properties:''
+* <code>track</code>: get and set the chapter track. The property takes an integer as input value [0..65535]. It returns -1 if no chapters are available.
+
+''Methods:''
+* <code>prev()</code>: play the previous chapter.
+* <code>next()</code>: play the next chapter.
+
 == VlcVideo ==
 
 ''Read only properties:''
